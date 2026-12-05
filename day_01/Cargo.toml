@@ -5,3 +5,10 @@ edition.workspace = true
 
 [lints]
 workspace = true
+
+[dev-dependencies]
+divan.workspace = true
+
+[[bench]]
+name = "day_01"
+harness = false
