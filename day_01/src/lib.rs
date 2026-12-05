@@ -12,12 +12,13 @@ pub fn input() -> String {
 #[must_use]
 pub fn part_1(input: &str) -> u32 {
     let Ok(ids) = ContainerIds::from_str(input);
-    ids.solve()
+    ids.most_common_ids()
 }
 
 #[must_use]
-pub const fn part_2(_input: &str) -> u32 {
-    0
+pub fn part_2(input: &str) -> u32 {
+    let Ok(ids) = ContainerIds::from_str(input);
+    ids.least_common_id()
 }
 
 #[cfg(test)]
@@ -33,6 +34,6 @@ mod tests {
 
     #[test]
     fn example_2() {
-        assert_eq!(part_2(EXAMPLE), 0);
+        assert_eq!(part_2(EXAMPLE), 193_050);
     }
 }

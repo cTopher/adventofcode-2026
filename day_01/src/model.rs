@@ -6,14 +6,27 @@ pub struct ContainerIds {
 }
 
 impl ContainerIds {
-    pub fn solve(&self) -> u32 {
-        let mut counts: [(u32, u32); 1000] =
-            std::array::from_fn(|i| (u32::try_from(i).unwrap(), 0));
-        for id in &self.ids {
-            counts[*id as usize].1 += 1;
+    pub fn most_common_ids(&self) -> u32 {
+        let mut counts = [0u32; 1000];
+        for &id in &self.ids {
+            counts[id as usize] += 1;
         }
-        let (top, _, _) = counts.select_nth_unstable_by_key(3, |&(_, count)| Reverse(count));
-        top.iter().map(|&(id, _)| id).product()
+        let mut ids: Vec<u32> = (0..1000).collect();
+        ids.select_nth_unstable_by_key(2, |&id| Reverse(counts[id as usize]));
+        ids[..3].iter().product()
+    }
+
+    pub fn least_common_id(&self) -> u32 {
+        let mut counts = [0u32; 1000];
+        for &id in &self.ids {
+            counts[id as usize] += 1;
+        }
+        let mut ids: Vec<u32> = (0..1000).collect();
+        ids.select_nth_unstable_by_key(2, |&id| {
+            let count = counts[id as usize];
+            if count > 0 { count } else { u32::MAX }
+        });
+        ids[..3].iter().product()
     }
 }
 

@@ -9,3 +9,8 @@ fn part_1(bencher: Bencher) {
     let input = day_01::input();
     bencher.bench(|| day_01::part_1(black_box(&input)));
 }
+#[divan::bench]
+fn part_2(bencher: Bencher) {
+    let input = day_01::input();
+    bencher.bench(|| day_01::part_2(black_box(&input)));
+}
