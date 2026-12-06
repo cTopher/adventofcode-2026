@@ -6,27 +6,25 @@ pub struct ContainerIds {
 }
 
 impl ContainerIds {
-    pub fn most_common_ids(&self) -> u32 {
-        let mut counts = [0u32; 1000];
-        for &id in &self.ids {
-            counts[id as usize] += 1;
-        }
-        let mut ids: Vec<u32> = (0..1000).collect();
-        ids.select_nth_unstable_by_key(2, |&id| Reverse(counts[id as usize]));
-        ids[..3].iter().product()
+    pub fn most_common_ids(&mut self) -> u32 {
+        let mut counts = self.counts();
+        counts.select_nth_unstable_by_key(2, |&(_, count)| Reverse(count));
+        counts[..3].iter().map(|&(id, _)| id).product()
     }
 
-    pub fn least_common_id(&self) -> u32 {
-        let mut counts = [0u32; 1000];
-        for &id in &self.ids {
-            counts[id as usize] += 1;
-        }
-        let mut ids: Vec<u32> = (0..1000).collect();
-        ids.select_nth_unstable_by_key(2, |&id| {
-            let count = counts[id as usize];
-            if count > 0 { count } else { u32::MAX }
-        });
-        ids[..3].iter().product()
+    pub fn least_common_id(&mut self) -> u32 {
+        self.ids.sort_unstable();
+        let mut counts = self.counts();
+        counts.select_nth_unstable_by_key(2, |&(_, count)| count);
+        counts[..3].iter().map(|&(id, _)| id).product()
+    }
+
+    fn counts(&mut self) -> Vec<(u32, usize)> {
+        self.ids.sort_unstable();
+        self.ids
+            .chunk_by(|a, b| a == b)
+            .map(|ids| (ids[0], ids.len()))
+            .collect()
     }
 }
 
