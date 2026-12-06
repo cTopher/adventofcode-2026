@@ -18,12 +18,36 @@ enum Waypoint {
 impl Program {
     #[must_use]
     pub fn distance(&self) -> u64 {
-        Waypoint::Red.distance_to_next(self.waypoints[0])
-            + self
-                .waypoints
-                .array_windows()
-                .map(|&[from, to]| from.distance_to_next(to))
-                .sum::<u64>()
+        let mut position = Waypoint::Red;
+        let mut distance = 0;
+        for &waypoint in &self.waypoints {
+            distance += position.distance_to_next(waypoint);
+            position = waypoint;
+        }
+        distance
+    }
+
+    #[must_use]
+    pub fn rearranged_distance(&self) -> u64 {
+        let mut position = Waypoint::Red;
+        let mut distance = 0;
+        for waypoint in [
+            Waypoint::Red,
+            Waypoint::Violet,
+            Waypoint::Blue,
+            Waypoint::Green,
+            Waypoint::Yellow,
+            Waypoint::Orange,
+        ] {
+            let count = self.waypoints.iter().filter(|&&p| p == waypoint).count();
+            if count == 0 {
+                continue;
+            }
+            distance += position.distance_to_next(waypoint);
+            distance += (count as u64 - 1) * 6;
+            position = waypoint;
+        }
+        distance
     }
 }
 

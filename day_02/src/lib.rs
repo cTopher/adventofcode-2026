@@ -16,8 +16,8 @@ pub fn part_1(input: &str) -> u64 {
 
 #[must_use]
 pub fn part_2(input: &str) -> u64 {
-    let Ok(_) = input.parse::<Program>();
-    0
+    let Ok(program) = input.parse::<Program>();
+    program.rearranged_distance()
 }
 
 #[cfg(test)]
@@ -34,16 +34,19 @@ mod tests {
 
     #[test]
     fn example_2() {
-        assert_eq!(part_2(""), 0);
+        assert_eq!(part_2("rybryb"), 32);
+        assert_eq!(part_2("vrvbvg"), 33);
+        assert_eq!(part_2("groovyyoyo"), 55);
+        assert_eq!(part_2("roygbvroygbvroygbv"), 103);
     }
 
     #[test]
     fn part_1_answer() {
-        assert_eq!(part_1(&input()), 0);
+        assert_eq!(part_1(&input()), 3415);
     }
 
     #[test]
     fn part_2_answer() {
-        assert_eq!(part_2(&input()), 0);
+        assert_eq!(part_2(&input()), 5467);
     }
 }
