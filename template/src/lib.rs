@@ -5,7 +5,7 @@ mod model;
 
 #[must_use]
 pub fn input() -> String {
-    fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/input.txt")).unwrap()
+    fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/input")).unwrap()
 }
 
 #[must_use]
