@@ -1,23 +1,22 @@
-use crate::model::ContainerIds;
+pub use crate::model::*;
 use std::fs;
-use std::str::FromStr;
 
 mod model;
 
 #[must_use]
 pub fn input() -> String {
-    fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/input.txt")).unwrap()
+    fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/input")).unwrap()
 }
 
 #[must_use]
-pub fn part_1(input: &str) -> u32 {
-    let Ok(mut ids) = ContainerIds::from_str(input);
+pub fn part_1(input: &str) -> u64 {
+    let Ok(mut ids) = input.parse::<ContainerIds>();
     ids.most_common_ids()
 }
 
 #[must_use]
-pub fn part_2(input: &str) -> u32 {
-    let Ok(mut ids) = ContainerIds::from_str(input);
+pub fn part_2(input: &str) -> u64 {
+    let Ok(mut ids) = input.parse::<ContainerIds>();
     ids.least_common_id()
 }
 

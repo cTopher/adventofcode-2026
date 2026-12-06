@@ -1,5 +1,6 @@
 [workspace]
 members = ["day_*"]
+exclude = ["template"]
 
 resolver = "3"
 

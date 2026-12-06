@@ -10,5 +10,5 @@ workspace = true
 divan.workspace = true
 
 [[bench]]
-name = "day_01"
+name = "puzzle"
 harness = false
