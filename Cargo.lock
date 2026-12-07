@@ -67,6 +67,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "day_03"
+version = "0.1.0"
+dependencies = [
+ "divan",
+ "grid",
+]
+
+[[package]]
 name = "divan"
 version = "0.1.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -100,6 +108,10 @@ dependencies = [
  "libc",
  "windows-sys",
 ]
+
+[[package]]
+name = "grid"
+version = "0.1.0"
 
 [[package]]
 name = "libc"

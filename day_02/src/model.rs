@@ -17,7 +17,7 @@ enum Waypoint {
 
 impl Program {
     #[must_use]
-    pub fn distance(&self) -> u64 {
+    pub fn distance(&self) -> usize {
         let mut position = Waypoint::Red;
         let mut distance = 0;
         for &waypoint in &self.waypoints {
@@ -28,7 +28,7 @@ impl Program {
     }
 
     #[must_use]
-    pub fn rearranged_distance(&self) -> u64 {
+    pub fn rearranged_distance(&self) -> usize {
         let mut position = Waypoint::Red;
         let mut distance = 0;
         for waypoint in [
@@ -44,7 +44,7 @@ impl Program {
                 continue;
             }
             distance += position.distance_to_next(waypoint);
-            distance += (count as u64 - 1) * 6;
+            distance += (count - 1) * 6;
             position = waypoint;
         }
         distance
@@ -52,7 +52,7 @@ impl Program {
 }
 
 impl Waypoint {
-    const fn index(self) -> u64 {
+    const fn index(self) -> usize {
         match self {
             Self::Red => 0,
             Self::Orange => 1,
@@ -63,7 +63,7 @@ impl Waypoint {
         }
     }
 
-    fn distance_to_next(self, next: Self) -> u64 {
+    fn distance_to_next(self, next: Self) -> usize {
         if self == next {
             return 6;
         }

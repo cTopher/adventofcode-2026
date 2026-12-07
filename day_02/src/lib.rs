@@ -9,13 +9,13 @@ pub fn input() -> String {
 }
 
 #[must_use]
-pub fn part_1(input: &str) -> u64 {
+pub fn part_1(input: &str) -> usize {
     let Ok(program) = input.parse::<Program>();
     program.distance()
 }
 
 #[must_use]
-pub fn part_2(input: &str) -> u64 {
+pub fn part_2(input: &str) -> usize {
     let Ok(program) = input.parse::<Program>();
     program.rearranged_distance()
 }

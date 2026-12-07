@@ -1,0 +1,17 @@
+[package]
+name = "day_03"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+grid.workspace = true
+
+[dev-dependencies]
+divan.workspace = true
+
+[[bench]]
+name = "puzzle"
+harness = false
