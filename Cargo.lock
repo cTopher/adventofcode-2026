@@ -75,6 +75,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "day_04"
+version = "0.1.0"
+dependencies = [
+ "divan",
+]
+
+[[package]]
+name = "day_05"
+version = "0.1.0"
+dependencies = [
+ "divan",
+]
+
+[[package]]
 name = "divan"
 version = "0.1.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"

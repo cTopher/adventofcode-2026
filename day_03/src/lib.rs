@@ -81,6 +81,6 @@ mod tests {
 
     #[test]
     fn part_2_answer() {
-        assert_eq!(part_2(&input()), 0);
+        assert_eq!(part_2(&input()), 1929);
     }
 }

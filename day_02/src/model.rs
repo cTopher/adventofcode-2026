@@ -90,7 +90,7 @@ impl From<char> for Waypoint {
             'g' => Self::Green,
             'b' => Self::Blue,
             'v' => Self::Violet,
-            _ => unreachable!(),
+            _ => panic!("Invalid waypoint: {c}"),
         }
     }
 }
