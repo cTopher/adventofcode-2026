@@ -15,6 +15,7 @@ impl ShippingContainer {
 }
 
 impl Barcode {
+    #[must_use]
     pub fn instructions(&self) -> usize {
         let max = self.colors.len();
         (1..max)
@@ -59,24 +60,24 @@ impl FromStr for Barcode {
     type Err = !;
     fn from_str(s: &str) -> Result<Self, !> {
         let colors = s
-            .chars()
-            .filter(|c| !c.is_whitespace())
-            .map(|c| if c == '?' { None } else { Some(c.into()) })
+            .bytes()
+            .filter(|b| !b.is_ascii_whitespace())
+            .map(|b| if b == b'?' { None } else { Some(b.into()) })
             .collect();
         Ok(Self { colors })
     }
 }
 
-impl From<char> for Color {
-    fn from(c: char) -> Self {
-        match c {
-            'r' => Self::Red,
-            'o' => Self::Orange,
-            'y' => Self::Yellow,
-            'g' => Self::Green,
-            'b' => Self::Blue,
-            'v' => Self::Violet,
-            _ => panic!("Invalid color: {c}"),
+impl From<u8> for Color {
+    fn from(b: u8) -> Self {
+        match b {
+            b'r' => Self::Red,
+            b'o' => Self::Orange,
+            b'y' => Self::Yellow,
+            b'g' => Self::Green,
+            b'b' => Self::Blue,
+            b'v' => Self::Violet,
+            _ => panic!("Invalid color: {}", b.escape_ascii()),
         }
     }
 }

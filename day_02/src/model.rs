@@ -76,21 +76,21 @@ impl Waypoint {
 impl FromStr for Program {
     type Err = !;
     fn from_str(s: &str) -> Result<Self, !> {
-        let waypoints = s.trim_end().chars().map(Waypoint::from).collect();
+        let waypoints = s.trim_end().bytes().map(Waypoint::from).collect();
         Ok(Self { waypoints })
     }
 }
 
-impl From<char> for Waypoint {
-    fn from(c: char) -> Self {
-        match c {
-            'r' => Self::Red,
-            'o' => Self::Orange,
-            'y' => Self::Yellow,
-            'g' => Self::Green,
-            'b' => Self::Blue,
-            'v' => Self::Violet,
-            _ => panic!("Invalid waypoint: {c}"),
+impl From<u8> for Waypoint {
+    fn from(b: u8) -> Self {
+        match b {
+            b'r' => Self::Red,
+            b'o' => Self::Orange,
+            b'y' => Self::Yellow,
+            b'g' => Self::Green,
+            b'b' => Self::Blue,
+            b'v' => Self::Violet,
+            _ => panic!("Invalid waypoint: {}", b.escape_ascii()),
         }
     }
 }

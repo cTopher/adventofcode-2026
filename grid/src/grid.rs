@@ -36,15 +36,15 @@ impl<T> Index<Position> for Grid<T> {
     }
 }
 
-impl<T: From<char>> FromStr for Grid<T> {
+impl<T: From<u8>> FromStr for Grid<T> {
     type Err = !;
 
     fn from_str(s: &str) -> Result<Self, !> {
         let mut lines = s.lines();
         let mut cells = Vec::with_capacity(s.len());
-        cells.extend(lines.next().unwrap_or_default().chars().map(T::from));
+        cells.extend(lines.next().unwrap_or_default().bytes().map(T::from));
         let width = cells.len();
-        cells.extend(lines.flat_map(str::chars).map(T::from));
+        cells.extend(lines.flat_map(str::bytes).map(T::from));
         Ok(Self { cells, width })
     }
 }

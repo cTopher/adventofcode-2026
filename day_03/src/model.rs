@@ -89,12 +89,12 @@ impl FromStr for Map {
     }
 }
 
-impl From<char> for Tile {
-    fn from(c: char) -> Self {
-        match c {
-            '#' => Self::Tree,
-            '.' => Self::Ground,
-            _ => unreachable!(),
+impl From<u8> for Tile {
+    fn from(b: u8) -> Self {
+        match b {
+            b'#' => Self::Tree,
+            b'.' => Self::Ground,
+            _ => panic!("Invalid tile: {}", b.escape_ascii()),
         }
     }
 }
