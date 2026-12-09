@@ -89,6 +89,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "day_06"
+version = "0.1.0"
+dependencies = [
+ "divan",
+]
+
+[[package]]
 name = "day_08"
 version = "0.1.0"
 dependencies = [

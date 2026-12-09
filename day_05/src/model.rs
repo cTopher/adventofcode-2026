@@ -138,13 +138,7 @@ impl Button {
 impl FromStr for Microwave {
     type Err = !;
     fn from_str(s: &str) -> Result<Self, !> {
-        let buttons = s
-            .split_whitespace()
-            .map(|s| {
-                let Ok(button) = s.parse();
-                button
-            })
-            .collect();
+        let Ok(buttons) = s.split_whitespace().map(str::parse).collect();
         Ok(Self { buttons })
     }
 }

@@ -45,13 +45,7 @@ enum Color {
 impl FromStr for ShippingContainer {
     type Err = !;
     fn from_str(s: &str) -> Result<Self, !> {
-        let barcodes = s
-            .lines()
-            .map(|line| {
-                let Ok(barcode) = line.parse();
-                barcode
-            })
-            .collect();
+        let Ok(barcodes) = s.lines().map(str::parse).collect();
         Ok(Self { barcodes })
     }
 }

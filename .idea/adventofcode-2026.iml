@@ -13,6 +13,8 @@
       <sourceFolder url="file://$MODULE_DIR$/day_04/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/day_05/benches" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/day_05/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/day_06/benches" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/day_06/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/day_08/benches" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/day_08/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/grid/src" isTestSource="false" />
