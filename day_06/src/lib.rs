@@ -9,9 +9,9 @@ pub fn input() -> String {
 }
 
 #[must_use]
-pub fn part_1(input: &str) -> Light {
+pub fn part_1(input: &str) -> u16 {
     let Ok(manual) = input.parse::<InstructionManual>();
-    manual.middle()
+    manual.middle().id
 }
 
 #[must_use]
@@ -27,7 +27,7 @@ mod tests {
 
     #[test]
     fn example_1() {
-        assert_eq!(part_1(EXAMPLE), 6.into());
+        assert_eq!(part_1(EXAMPLE), 6);
     }
 
     #[test]
@@ -37,7 +37,7 @@ mod tests {
 
     #[test]
     fn part_1_answer() {
-        assert_eq!(part_1(&input()), 600.into());
+        assert_eq!(part_1(&input()), 600);
     }
 
     #[test]

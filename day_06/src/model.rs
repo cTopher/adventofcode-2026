@@ -8,7 +8,7 @@ pub struct InstructionManual {
 
 #[derive(Debug, Copy, Clone, Eq, PartialEq)]
 pub struct Light {
-    id: u16,
+    pub id: u16,
 }
 
 impl InstructionManual {
