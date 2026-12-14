@@ -17,7 +17,10 @@
       <sourceFolder url="file://$MODULE_DIR$/day_06/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/day_08/benches" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/day_08/src" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/grid/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/libs/grid/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/libs/coordinate/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/day_07/benches" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/day_07/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/target" />
       <excludeFolder url="file://$MODULE_DIR$/template" />
     </content>

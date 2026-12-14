@@ -1,5 +1,5 @@
 [workspace]
-members = ["day_*", "grid"]
+members = ["day_*", "libs/*"]
 exclude = ["template"]
 
 resolver = "3"
@@ -16,4 +16,5 @@ fallible_impl_from = "allow"
 
 [workspace.dependencies]
 divan = "0.1"
-grid = { path = "grid" }
+grid = { path = "libs/grid" }
+coordinate = { path = "libs/coordinate" }

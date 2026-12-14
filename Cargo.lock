@@ -53,6 +53,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "baf0a07a401f374238ab8e2f11a104d2851bf9ce711ec69804834de8af45c7af"
 
 [[package]]
+name = "coordinate"
+version = "0.1.0"
+
+[[package]]
 name = "day_01"
 version = "0.1.0"
 dependencies = [
@@ -92,6 +96,14 @@ dependencies = [
 name = "day_06"
 version = "0.1.0"
 dependencies = [
+ "divan",
+]
+
+[[package]]
+name = "day_07"
+version = "0.1.0"
+dependencies = [
+ "coordinate",
  "divan",
 ]
 
